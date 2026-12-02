@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Онлайн-курс рисования для начинающих. Освой основы и создай собственные рисунки за два месяца.">
+<title>Линия — курс рисования с нуля за 2 месяца</title>
+<style>
+@font-face{font-family:Montserrat;src:url("assets/montserrat-variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:PhantomMuff;src:url("PhantomMuff 1.5 Plus Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{--ink:#252035;--muted:#615970;--purple:#653fb0;--purple-dark:#50318e;--lilac:#f1eafb;--paper:#fcfaf7;--line:#e4dbed;--lavender:#e9def8;--white:#fffdfd;--shadow:0 18px 48px #39234716}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 Montserrat,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{font-family:PhantomMuff,cursive;font-weight:400;line-height:1.08;letter-spacing:-.025em}
+h1{font-size:clamp(3.15rem,6vw,5.3rem)}
+h2{font-size:clamp(2.5rem,4.5vw,4rem)}
+h3{font-size:clamp(1.45rem,2.2vw,1.9rem)}
+a{color:inherit}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
+.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.topbar{position:relative;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav{width:min(1280px,calc(100% - 48px));min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand img{display:block;width:152px;height:62px;object-fit:contain}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.5vw,23px)}
+.nav-links a{font:1rem/1 PhantomMuff,cursive;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.nav-links a:hover{color:var(--purple)}
+.button{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:999px;background:var(--purple);padding:13px 23px;color:#fff;text-decoration:none;font:1.15rem/1 PhantomMuff,cursive;box-shadow:0 7px 20px #39234720;cursor:pointer;transition:transform .2s,background .2s}
+.button:hover{background:var(--purple-dark);transform:translateY(-1px)}
+.hero{position:relative;isolation:isolate;min-height:calc(100svh - 82px);display:flex;align-items:center;overflow:hidden;background:#eee5f0}
+.hero-photo{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#fcfaf7f2 0%,#fcfaf7e5 31%,#fcfaf7a4 46%,#fcfaf72a 65%,transparent 83%)}
+.hero-copy{width:min(40%,510px);margin-left:max(calc((100vw - 1280px)/2),6.5vw);padding-block:62px}
+.hero h1{max-width:580px}
+.hero h1 span{color:var(--purple)}
+.hero-points{display:grid;gap:9px;list-style:none;margin:22px 0 25px;padding:0;color:#40384c;font-size:.91rem;line-height:1.45}
+.hero-points li{display:grid;grid-template-columns:16px 1fr;column-gap:9px;align-items:start}
+.hero-points li::before{content:"";width:10px;height:6px;margin:5px 0 0 2px;border-left:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:rotate(-45deg)}
+.chat{position:absolute;left:51%;top:16%;width:min(29%,365px);display:grid;gap:8px}
+.bubble{width:fit-content;max-width:95%;padding:11px 14px;border-radius:17px 17px 17px 5px;background:#fff;color:var(--ink);font-size:.8rem;line-height:1.48;box-shadow:0 8px 25px #39234720}
+.bubble.reply{justify-self:end;border-radius:17px 17px 5px 17px;background:var(--lavender)}
+.bubble small{display:block;margin-top:5px;text-align:right;color:#897f94;font-size:.65rem}
+.section{padding-block:clamp(70px,9vw,116px)}
+.section-head{max-width:760px;margin-bottom:36px}
+.section-head p{margin-top:16px;color:var(--muted);font-size:1.05rem}
+.about-band{background:var(--lilac);border-block:1px solid var(--line)}
+.program-intro{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.program-intro .section-head{margin:0}
+.program-intro .intro-copy{color:var(--muted);font-size:1.05rem}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:42px}
+.week{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--white)}
+.week-label{display:inline-block;margin-bottom:11px;padding:5px 10px;border-radius:99px;background:var(--lilac);color:var(--purple);font-size:.78rem;font-weight:700}
+.week h3{font-size:1.45rem}
+.week p{margin-top:10px;color:var(--muted);font-size:.94rem}
+
+
+.benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.benefit{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--white);box-shadow:var(--shadow)}
+.benefit img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover}
+.benefit-copy{padding:21px}
+.benefit-copy h3{font-size:1.5rem}
+.benefit-copy p{margin-top:10px;color:var(--muted);font-size:.94rem}
+.benefit-copy ul{display:grid;gap:6px;margin:14px 0 0;padding-left:20px;color:var(--muted);font-size:.88rem}
+.audience-band{background:var(--lilac);border-block:1px solid var(--line)}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.level{padding:24px;border-radius:18px;background:var(--white);border:1px solid var(--line)}
+.level .level-name{display:inline-block;margin-bottom:14px;color:var(--purple);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.level p{color:var(--muted)}
+.fears-title{margin:54px 0 22px;font-family:PhantomMuff,cursive;font-size:2rem;font-weight:400}
+.fears{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fear{padding:20px 22px;border-left:3px solid #bba5dc;background:#ffffffa8}
+.fear h3{font-size:1.28rem}
+.fear p{margin-top:8px;color:var(--muted);font-size:.94rem}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.review{display:flex;flex-direction:column;justify-content:space-between;min-height:245px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--white)}
+.review p{font-size:1rem}
+.review cite{display:block;margin-top:22px;color:var(--purple);font-style:normal;font-weight:700}
+.note{margin-top:14px;color:var(--muted);font-size:.8rem}
+.teacher-band{background:#f2edf8}
+.teacher{display:grid;grid-template-columns:minmax(240px,.75fr) 1.25fr;gap:48px;align-items:center}
+.teacher-photo{display:block;width:100%;height:460px;object-fit:cover;object-position:center 42%;border-radius:150px 150px 20px 20px;background:#e6d9f5}
+
+.teacher-copy h3{margin-top:18px}
+.teacher-copy p{margin-top:14px;color:var(--muted)}
+.signup-card{display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;padding:clamp(26px,5vw,56px);border-radius:26px;background:var(--lilac);border:1px solid var(--line)}
+.signup-card .lead{margin-top:14px;color:var(--muted)}
+.form{display:grid;gap:13px}
+.field{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid #cbb9df;border-radius:12px;background:white;color:var(--ink)}
+.field textarea{min-height:100px;resize:vertical}
+.consent{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:.78rem;line-height:1.5}
+.consent input{margin-top:4px;accent-color:var(--purple)}
+.consent a{color:var(--purple)}
+.form .button{justify-self:start}
+.form-status{min-height:1.5em;color:var(--purple);font-size:.9rem}
+footer{padding-block:30px;background:#29233a;color:white}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-logo{width:136px;height:58px;object-fit:contain;filter:brightness(0) invert(1)}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px 20px}
+.footer-links a{font-size:.85rem;text-decoration:none;color:#eee8f5}
+.footer-meta{display:flex;justify-content:space-between;gap:16px;margin-top:22px;padding-top:17px;border-top:1px solid #ffffff2a;color:#d8d0e2;font-size:.82rem;flex-wrap:wrap}
+.footer-meta a{color:inherit}
+.loader{position:fixed;z-index:100;inset:0;display:grid;place-items:center;background:var(--paper);transition:opacity .45s ease,visibility .45s ease}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{display:grid;justify-items:center;gap:20px}
+.loader-ring{width:138px;height:138px}
+.loader-ring line{stroke:var(--purple);stroke-width:3.5;stroke-linecap:round;opacity:.12;transition:opacity .1s}
+.loader-number{font:400 1.35rem/1 PhantomMuff,cursive;color:var(--purple)}
+.loader-logo{width:min(270px,65vw);height:80px;object-fit:contain;opacity:0;transform:scale(.86);transition:opacity .35s,transform .35s}
+.loader-logo.show{opacity:1;transform:scale(1)}
+.loader.final .loader-ring,.loader.final .loader-number{display:none}
+@media(max-width:1000px){.nav{min-height:74px}.nav-links{gap:10px}.nav-links a{font-size:.9rem}.nav>.button{font-size:1rem;padding:11px 17px}.brand img{width:130px}.hero{min-height:calc(100svh - 74px)}.hero-copy{margin-left:5%;width:45%}.chat{left:54%;width:35%}.program-intro{grid-template-columns:1fr 1.3fr;gap:28px}}
+@media(max-width:760px){.wrap{width:min(100% - 36px,600px)}.nav{width:calc(100% - 32px);min-height:68px}.nav-links{display:none}.brand img{width:120px;height:52px}.hero{min-height:calc(100svh - 68px);align-items:flex-start}.hero-photo{object-position:64% center}.hero::after{background:linear-gradient(180deg,#fcfaf7ed 0%,#fcfaf7e8 42%,#fcfaf760 72%,#fcfaf71a 100%)}.hero-copy{width:88%;margin:0 0 0 6%;padding-top:35px}.hero h1{max-width:520px;font-size:clamp(2.7rem,10.5vw,4.3rem)}.hero-points{max-width:520px;gap:6px;margin:15px 0;font-size:.83rem}.chat{left:auto;right:5%;top:auto;bottom:5%;width:min(86%,360px);gap:6px}.bubble{font-size:.73rem;padding:9px 11px}.chat .bubble:first-child{margin-right:12%}.button{font-size:1.05rem}.section{padding-block:68px}.program-intro,.teacher,.signup-card{grid-template-columns:1fr;gap:24px}.weeks{margin-top:27px}.benefits-grid,.levels,.reviews-grid{grid-template-columns:1fr}.benefit{display:grid;grid-template-columns:.8fr 1.2fr}.benefit img{height:100%;aspect-ratio:auto}.benefit-copy{padding:18px}.teacher-photo{height:auto;aspect-ratio:4/5;max-width:350px}.footer-links{gap:10px 14px}}
+@media(max-width:520px){.wrap{width:calc(100% - 32px)}.hero{min-height:calc(100svh - 68px)}.hero-copy{width:88%;margin-left:6%;padding-top:25px}.hero h1{font-size:clamp(2.5rem,11vw,3.4rem)}.hero-points{font-size:.76rem;line-height:1.38;gap:5px;margin:12px 0 14px}.hero-points li{grid-template-columns:14px 1fr;column-gap:6px}.chat{bottom:4%;right:5%;width:90%}.bubble{font-size:.68rem}.button{padding:10px 17px}.weeks,.fears{grid-template-columns:1fr}.week{padding:20px}.benefit{display:block}.benefit img{aspect-ratio:1.55}.review{min-height:unset}.footer-top{align-items:flex-start;flex-direction:column}.footer-meta{flex-direction:column}.signup-card{padding:22px}}
+@media(max-height:760px) and (min-width:761px){.hero-copy{padding-block:24px}.hero h1{font-size:clamp(2.7rem,4.7vw,4.2rem)}.hero-points{gap:6px;margin:13px 0 17px;font-size:.82rem}.chat{top:12%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.loader{display:none}*,*::before,*::after{transition:none!important;animation:none!important}}
+.section-head .section-subtitle{margin-top:10px;color:var(--purple);font:400 clamp(1.3rem,2.1vw,1.8rem)/1.25 PhantomMuff,cursive}
+.program-head,.wide-heading{max-width:none}
+.program-head h2 span{font-size:clamp(2rem,3.65vw,3.3rem)}
+.week-art{width:min(100%,175px);aspect-ratio:1;margin:20px auto 0;border-radius:12px;background-image:url("assets/program-illustrations.png");background-size:400% 200%;background-repeat:no-repeat;background-color:#f8f1ee}
+.week-art-1{background-position:0% 0%}.week-art-2{background-position:33.333% 0%}.week-art-3{background-position:66.667% 0%}.week-art-4{background-position:100% 0%}
+.week-art-5{background-position:0% 100%}.week-art-6{background-position:33.333% 100%}.week-art-7{background-position:66.667% 100%}.week-art-8{background-position:100% 100%}
+@supports (grid-template-rows:subgrid){.week{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-items:start}.week-art{align-self:start}}
+@media(min-width:1000px){.program-head h2 span{white-space:nowrap}.wide-heading h2{font-size:clamp(2.5rem,3.6vw,3.5rem);white-space:nowrap}}
+@media(max-width:1000px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.program-head h2 span{font-size:clamp(1.8rem,8vw,2.5rem)}.weeks{grid-template-columns:1fr}}
+.week-art{position:relative;display:block;flex:none;padding:0;border:0;overflow:hidden;cursor:pointer;color:var(--ink);text-align:left}
+.week-art-hint{position:absolute;right:8px;bottom:8px;padding:4px 8px;border-radius:99px;background:#fffdfdeb;color:var(--purple);font:600 .7rem/1.3 Montserrat,"Segoe UI",sans-serif}
+.week-result{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:auto;padding:14px;background:#4a2b7bee;color:#fff;font:400 .75rem/1.4 Montserrat,"Segoe UI",sans-serif;opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+.week-result strong{color:#fff;font:400 1.2rem/1.1 PhantomMuff,cursive}
+.week-art:hover .week-result,.week-art:focus-visible .week-result,.week-art[aria-pressed="true"] .week-result{opacity:1;transform:translateY(0)}
+.week-art:hover .week-art-hint,.week-art:focus-visible .week-art-hint,.week-art[aria-pressed="true"] .week-art-hint{opacity:0}
+@media(prefers-reduced-motion:reduce){.week-result{transition:none}}
+.section-head .program-description{margin-top:10px;color:var(--purple);font:400 1rem/1.6 Montserrat,"Segoe UI",Arial,sans-serif}
+@media(max-width:760px){
+  .hero{display:block;padding-bottom:24px}
+  .hero-copy{position:relative;width:88%;margin-left:6%}
+  .chat{position:relative;top:auto;bottom:auto;left:auto;right:auto;width:88%;max-width:360px;margin:26px 6% 0 auto}
+  .bubble{font-size:.8rem}
+}
+@media(max-width:520px){
+  .hero-points{font-size:.875rem}
+  .week-art{width:min(100%,190px)}
+}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-ring" id="loaderRing" viewBox="0 0 140 140" aria-hidden="true"></svg>
+    <span class="loader-number" id="loaderNumber">0%</span>
+    <img class="loader-logo" src="assets/line-wordmark-bold.png" alt="">
+  </div>
+</div>
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#top" aria-label="Линия"><img src="assets/line-wordmark-bold.png" alt="Линия"></a>
+    <div class="nav-links" aria-label="Разделы сайта">
+      <a href="#about">О курсе</a><a href="#program">Программа</a><a href="#benefits">Материалы</a><a href="#audience">Кому подойдёт</a><a href="#reviews">Отзывы</a><a href="#teacher">Преподаватель</a>
+    </div>
+    <a class="button" href="#signup">Записаться</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="assets/hero-girl-right.png" alt="">
+    <div class="hero-copy">
+      <h1 id="hero-title">Научись рисовать с нуля <span>за 2 месяца</span></h1>
+      <ul class="hero-points">
+        <li>Разберёшься с формой и пропорциями.</li><li>Научишься передавать свет, тень и объём.</li><li>Сможешь рисовать простые предметы и растения.</li><li>Попробуешь собрать собственную композицию или натюрморт.</li><li>Создашь несколько законченных работ и поймёшь, как продолжать практику самостоятельно.</li>
+      </ul>
+      <a class="button" href="#signup">Записаться на курс</a>
+    </div>
+    <aside class="chat" aria-label="Пример переписки с куратором">
+      <p class="bubble">Привет! Как продвигается рисунок? Если хочешь, пришли набросок — вместе посмотрим, что можно улучшить.<small>Куратор · 14:32</small></p>
+      <p class="bubble reply">Спасибо! Уже отправила. Подскажи, пожалуйста, как сделать тень мягче?<small>Вы · 14:35</small></p>
+    </aside>
+  </section>
+
+  <section class="about-band" id="about"><div class="wrap section"><div class="program-intro">
+    <div class="section-head"><h2>О курсе</h2><p class="section-subtitle">Путь от первых линий<br>к своей работе</p></div>
+    <p class="intro-copy">Начнём с линии и простых форм, а затем разберёмся, как свет и тень создают объём. Каждую тему ты попробуешь на небольшом упражнении и применишь в своём рисунке. Занимайся в удобном темпе и возвращайся к сложным шагам, когда нужно. Преподаватель посмотрит твои работы и подскажет, что попробовать дальше.</p>
+  </div></div></section>
+
+  <section class="wrap section" id="program">
+    <div class="section-head program-head"><h2>Программа курса:<br><span>от первых линий до законченного рисунка</span></h2><p class="section-subtitle">8 недель практики</p><p class="program-description">Каждую неделю — новая тема,<br>небольшое упражнение и понятный результат.</p></div>
+    <div class="weeks">
+      <article class="week"><span class="week-label">Неделя 1</span><h3>Первые линии и наблюдение</h3><p>Учимся видеть основные формы предмета, проводить уверенные линии и делать лёгкий набросок.</p><button type="button" class="week-art week-art-1" aria-label="Неделя 1. Результат: простой набросок предмета без стремления сразу сделать его идеальным." aria-pressed="false"><span class="week-art-hint" aria-hidden="true">Результат</span><span class="week-result" aria-hidden="true"><strong>Результат</strong><span>простой набросок предмета без стремления сразу сделать его идеальным.</span></span></button></article>
+      <article class="week"><span class="week-label">Неделя 2</span><h3>Форма и пропорции</h3><p>Разбираем, как сравнивать высоту и ширину, находить оси и размещать предмет на листе.</p><button type="button" class="week-art week-art-2" aria-label="Неделя 2. Результат: рисунок предмета с более точными пропорциями." aria-pressed="false"><span class="week-art-hint" aria-hidden="true">Результат</span><span class="week-result" aria-hidden="true"><strong>Результат</strong><span>рисунок предмета с более точными пропорциями.</span></span></button></article>
+      <article class="week"><span class="week-label">Неделя 3</span><h3>Объём и светотень</h3><p>Знакомимся со светом, тенью, полутоном и падающей тенью, пробуем штриховку.</p><button type="button" class="week-art week-art-3" aria-label="Неделя 3. Результат: объёмный рисунок простого предмета." aria-pressed="false"><span class="week-art-hint" aria-hidden="true">Результат</span><span class="week-result" aria-hidden="true"><strong>Результат</strong><span>объёмный рисунок простого предмета.</span></span></button></article>
+      <article class="week"><span class="week-label">Неделя 4</span><h3>Фактура и детали</h3><p>Учимся передавать различия между гладкими, шероховатыми и мягкими поверхностями.</p><button type="button" class="week-art week-art-4" aria-label="Неделя 4. Результат: небольшая работа с несколькими фактурами." aria-pressed="false"><span class="week-art-hint" aria-hidden="true">Результат</span><span class="week-result" aria-hidden="true"><strong>Результат</strong><span>небольшая работа с несколькими фактурами.</span></span></button></article>
+      <article class="week"><span class="week-label">Неделя 5</span><h3>Пространство и перспектива</h3><p>Разбираем простые пространственные формы, линию горизонта и перспективу в предметах вокруг нас.</p><button type="button" class="week-art week-art-5" aria-label="Неделя 5. Результат: набросок предмета или простого уголка комнаты с ощущением пространства." aria-pressed="false"><span class="week-art-hint" aria-hidden="true">Результат</span><span class="week-result" aria-hidden="true"><strong>Результат</strong><span>набросок предмета или простого уголка комнаты с ощущением пространства.</span></span></button></article>
+      <article class="week"><span class="week-label">Неделя 6</span><h3>Композиция и натюрморт</h3><p>Выбираем предметы, размещаем их на листе и ищем выразительное соотношение форм.</p><button type="button" class="week-art week-art-6" aria-label="Неделя 6. Результат: эскиз собственного натюрморта." aria-pressed="false"><span class="week-art-hint" aria-hidden="true">Результат</span><span class="week-result" aria-hidden="true"><strong>Результат</strong><span>эскиз собственного натюрморта.</span></span></button></article>
+      <article class="week"><span class="week-label">Неделя 7</span><h3>Работа над итоговым рисунком</h3><p>Переносим эскиз на чистовой лист, уточняем пропорции и постепенно добавляем тон и детали.</p><button type="button" class="week-art week-art-7" aria-label="Неделя 7. Результат: почти завершённая самостоятельная работа." aria-pressed="false"><span class="week-art-hint" aria-hidden="true">Результат</span><span class="week-result" aria-hidden="true"><strong>Результат</strong><span>почти завершённая самостоятельная работа.</span></span></button></article>
+      <article class="week"><span class="week-label">Неделя 8</span><h3>Завершение и разбор</h3><p>Доводим рисунок до конца, разбираем получившиеся работы и планируем дальнейшую практику.</p><button type="button" class="week-art week-art-8" aria-label="Неделя 8. Результат: законченная работа и набор упражнений для самостоятельных занятий." aria-pressed="false"><span class="week-art-hint" aria-hidden="true">Результат</span><span class="week-result" aria-hidden="true"><strong>Результат</strong><span>законченная работа и набор упражнений для самостоятельных занятий.</span></span></button></article>
+    </div>
+  </section>
+
+  <section class="about-band" id="benefits"><div class="wrap section">
+    <div class="section-head wide-heading"><h2>За что ученики ценят занятия</h2></div>
+    <div class="benefits-grid">
+      <article class="benefit"><img src="assets/schedule.png" alt="Скетчбук и рисунок на столе у окна"><div class="benefit-copy"><h3>Можно заниматься в своём темпе</h3><p>Уроки доступны в удобное время, а к сложным упражнениям можно вернуться.</p></div></article>
+      <article class="benefit"><img src="assets/chat.png" alt="Пример переписки ученика с куратором"><div class="benefit-copy"><h3>Понятная обратная связь</h3><p>Преподаватель разбирает рисунок и подсказывает, какой шаг попробовать дальше. В чате можно задать вопрос по уроку и получить поддержку.</p></div></article>
+      <article class="benefit"><img src="assets/materials.png" alt="Планшет, шаблон упражнения, гайд и принадлежности для рисования"><div class="benefit-copy"><h3>Всё необходимое для занятий собрано в одном месте</h3><ul><li>Видеоуроки на учебной платформе</li><li>Чат для вопросов и поддержки</li><li>Шаблоны для практики</li><li>Гайд со списком материалов</li></ul></div></article>
+    </div>
+  </div></section>
+
+  <section class="audience-band" id="audience"><div class="wrap section">
+    <div class="section-head"><h2>Можно начать с того уровня, на котором ты сейчас</h2><p class="section-subtitle">Любой старт — уже хороший старт</p></div>
+    <div class="levels">
+      <article class="level"><span class="level-name">Начинающий</span><p>Рисуешь редко или пока не знаешь, с чего начать. Освоишь базовые формы и научишься собирать рисунок по шагам.</p></article>
+      <article class="level"><span class="level-name">Продолжающий</span><p>Уже пробовал рисовать, но не хватает системы или уверенности. Повторишь основы и потренируешь пропорции, тон и композицию.</p></article>
+      <article class="level"><span class="level-name">Продвинутый</span><p>Уже уверенно рисуешь отдельные предметы и хочешь развивать самостоятельность. Сможешь уделить внимание композиции, фактурам и цельности работы.</p></article>
+    </div>
+    <h3 class="fears-title">Если тебе знакомо что-то из этого</h3>
+    <div class="fears">
+      <article class="fear"><h3>Страх чистого листа</h3><p>Не знаешь, с чего начать, и кажется, что первый штрих всё испортит. Будем разбивать рисунок на понятные этапы.</p></article>
+      <article class="fear"><h3>Не хватает времени</h3><p>Не всегда получается выделить целый вечер для занятий. Уроки можно проходить в удобном ритме, а практику делить на короткие подходы.</p></article>
+      <article class="fear"><h3>Был неприятный опыт обучения</h3><p>Возможно, задания казались слишком сложными, а замечания отбивали желание продолжать. Здесь можно возвращаться к материалам и получать конкретные подсказки по работе.</p></article>
+      <article class="fear"><h3>Не понимаешь, что именно не получается</h3><p>Разберём рисунок на отдельные задачи: форму, пропорции, светотень или композицию.</p></article>
+    </div>
+  </div></section>
+
+  <section class="wrap section" id="reviews">
+    <div class="section-head wide-heading"><h2>Что говорят те, кто прошёл курс</h2><p class="section-subtitle">Впечатления от занятий</p></div>
+    <div class="reviews-grid">
+      <blockquote class="review"><p>«Я боялась даже открыть новый скетчбук. После первого упражнения уже знала, с чего начать следующий рисунок».<cite>Анна Лебедева</cite></blockquote>
+      <blockquote class="review"><p>«Раньше я смотрел уроки вразнобой. Здесь наконец понял, как простая штриховка помогает показать объём».<cite>Михаил Орлов</cite></blockquote>
+      <blockquote class="review"><p>«Преподаватель показала, где поправить пропорции. Я переделала всего пару линий, и рисунок сразу стал живее».<cite>Дарья Соколова</cite></blockquote>
+    </div>
+    <p class="note">Тексты и имена отзывов пока используются как примеры.</p>
+  </section>
+
+  <section class="teacher-band" id="teacher"><div class="wrap section teacher">
+    <img class="teacher-photo" src="assets/teacher-generated.png" alt="Иллюстративный портрет преподавательницы рисования со скетчбуком" loading="lazy">
+    <div class="teacher-copy"><h2>О преподавателе</h2><h3>Елена Миронова</h3><p>Художница и преподаватель рисунка. Ведёт занятия для взрослых начинающих и помогает разбирать рисунок по шагам.</p><p class="note">Портрет создан с помощью ИИ, имя и описание приведены для примера.</p></div>
+  </div></section>
+
+  <section class="wrap section" id="signup"><div class="signup-card">
+    <div><h2>Расскажи, чему хочешь научиться</h2><p class="lead">Оставь контакты и коротко напиши, что тебе интересно рисовать. Я свяжусь с тобой и расскажу о курсе.</p></div>
+    <form class="form" id="enrollment">
+      <label class="field" for="name">Имя<input id="name" name="name" autocomplete="name" required></label>
+      <label class="field" for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label class="field" for="phone">Телефон<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
+      <label class="field" for="message">Что тебе интересно рисовать?<textarea id="message" name="message"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span>Я согласен(на) на обработку персональных данных и ознакомился(лась) с <a href="privacy-policy-02.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</span></label>
+      <button class="button" type="submit">Отправить</button><p class="form-status" id="form-status" role="status" aria-live="polite"></p><p class="note">Демонстрационная форма: данные никуда не отправляются.</p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <div class="footer-top"><a href="#top" aria-label="Линия — наверх"><img class="footer-logo" src="assets/line-wordmark-bold.png" alt="Линия"></a>
+    <nav class="footer-links" aria-label="Навигация в футере"><a href="#about">О курсе</a><a href="#program">Программа</a><a href="#benefits">Материалы</a><a href="#audience">Кому подойдёт</a><a href="#reviews">Отзывы</a><a href="#teacher">Преподаватель</a><a href="#signup">Записаться</a></nav>
+  </div>
+  <div class="footer-meta"><span>Контакт для примера · hello@line-drawing.example</span><a href="privacy-policy-02.html">Политика конфиденциальности</a></div>
+</div></footer>
+<script>
+const loader=document.querySelector('#loader');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loaderKey='line-course-loader-seen';
+const form=document.querySelector('#enrollment');
+let loaderSeen=false;
+try{loaderSeen=sessionStorage.getItem(loaderKey)==='true';}catch{loaderSeen=false;}
+if(reducedMotion||loaderSeen){loader.remove();}else{
+  const ring=document.querySelector('#loaderRing');
+  const number=document.querySelector('#loaderNumber');
+  const radius=53,center=70,strokes=56,lines=[];
+  for(let index=0;index<strokes;index++){
+    const angle=(index/strokes)*Math.PI*2-Math.PI/2;
+    const inner=radius-7,outer=radius+(index%4===0?7:3);
+    const x1=center+Math.cos(angle)*inner,y1=center+Math.sin(angle)*inner;
+    const x2=center+Math.cos(angle)*outer,y2=center+Math.sin(angle)*outer;
+    lines.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"></line>');
+  }
+  ring.innerHTML=lines.join('');
+  const duration=2000,started=performance.now();
+  function animate(now){
+    const progress=Math.min(100,Math.floor(((now-started)/duration)*100));
+    number.textContent=progress+'%';
+    const visible=Math.ceil((progress/100)*strokes);
+    ring.querySelectorAll('line').forEach((line,index)=>{line.style.opacity=index<visible?'1':'.12';});
+    if(progress<100){requestAnimationFrame(animate);}else{
+      loader.classList.add('final');
+      document.querySelector('.loader-logo').classList.add('show');
+      window.setTimeout(()=>{loader.classList.add('done');
+        try{sessionStorage.setItem(loaderKey,'true');}catch{}},500);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+document.querySelectorAll('.week-art').forEach((card)=>{
+  card.addEventListener('click',()=>{
+    const open=card.getAttribute('aria-pressed')==='true';
+    card.setAttribute('aria-pressed',String(!open));
+  });
+});
+form.addEventListener('submit',(event)=>{
+  event.preventDefault();
+  if(form.reportValidity()){
+    document.querySelector('#form-status').textContent='Спасибо! Это демонстрация: заявка не отправлена.';
+    form.reset();
+  }
+});
+</script>
+</body>
+</html>
